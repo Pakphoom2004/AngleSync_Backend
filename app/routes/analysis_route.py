@@ -50,11 +50,11 @@ async def analyze_video_stream(
         with open(file_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
-        # STEP 1
+        # The request upload is complete before the stream starts.
         payload = json.dumps({
-            "step": "uploading",
-            "message": "Uploading video...",
-            "percent": 10
+            "step": "uploaded",
+            "message": "Upload complete. Preparing analysis...",
+            "percent": 35
         })
         yield f"event: step\ndata: {payload}\n\n"
 

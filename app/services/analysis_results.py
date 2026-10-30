@@ -120,7 +120,7 @@ def process_video_analysis(
     verify_video_duration(video_path)
 
     # STEP 1: Early exercise validation
-    report_progress(20, "validating", "Checking exercise type...")
+    report_progress(40, "validating", "Checking exercise type...")
 
     reference_data = get_reference_angles_from_db(reference_video_id)
 
@@ -173,14 +173,14 @@ def process_video_analysis(
             }
 
     # STEP 2: Full detection
-    report_progress(30, "detecting", "Detecting pose...")
+    report_progress(45, "detecting", "Detecting pose...")
 
     keypoints_per_frame = detect_body_keypoints(
         video_path,
         progress_callback=progress_callback
     )
 
-    report_progress(70, "analyzing", "Analyzing movement...")
+    report_progress(75, "analyzing", "Analyzing movement...")
 
     try:
         analysis_result = analyze_motion(
@@ -227,7 +227,7 @@ def process_video_analysis(
         highest_risk_frame_index
     )
 
-    report_progress(82, "generating_graph", "Generating risk graph...")
+    report_progress(85, "generating_graph", "Generating risk graph...")
 
     graph_image = generate_risk_graph(
         graph_risk_scores,
@@ -290,7 +290,7 @@ def process_video_analysis(
     else:
         print("[ERROR] img_bytes is empty. Skipping Garage upload.")
 
-    report_progress(90, "generating_feedback", "Generating feedback...")
+    report_progress(95, "generating_feedback", "Generating feedback...")
 
     try:
         feedback_result = generate_advanced_feedback(

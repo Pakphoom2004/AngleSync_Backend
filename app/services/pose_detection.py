@@ -126,7 +126,7 @@ def detect_body_keypoints(file: str, progress_callback=None):
     keypoints_per_frame = []
     FRAME_SKIP = 2 
     frame_id = 0
-    last_reported_percent = 30
+    last_reported_percent = 45
 
     while True:
         ret, frame = cap.read()
@@ -141,15 +141,15 @@ def detect_body_keypoints(file: str, progress_callback=None):
             continue
 
         if total_frames > 0:
-            percent = 30 + int(
+            percent = 45 + int(
                 (frame_id / total_frames)
-                * 30
+                * 25
             )
             if percent >= last_reported_percent + 5:
                 last_reported_percent = percent
                 _update_progress(
                     progress_callback,
-                    min(percent, 60),
+                    min(percent, 70),
                     "Detecting pose..."
                 )
 
@@ -219,7 +219,7 @@ def detect_body_keypoints(file: str, progress_callback=None):
 
     _update_progress(
         progress_callback,
-        60,
+        70,
         "Pose detection completed."
     )
 

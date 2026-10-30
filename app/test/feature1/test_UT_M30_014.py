@@ -150,12 +150,20 @@ class TestProcessVideoAnalysis:
             "app.services.analysis_results.uuid.uuid4"
         ) as mock_uuid:
             mock_uuid.return_value.hex = "abc"
+            mock_progress = MagicMock()
 
             result = process_video_analysis(
                 "exercise_vid.mp4",
                 4,
-                None,
+                progress_callback=mock_progress,
             )
+
+        progress_values = [
+            call.args[0]["percent"]
+            for call in mock_progress.call_args_list
+        ]
+        assert progress_values == [40, 45, 75, 85, 95]
+        assert progress_values == sorted(progress_values)
 
         expected_url = (
             "https://test.garage.example.com/my-bucket/"

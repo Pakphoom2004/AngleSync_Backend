@@ -86,7 +86,7 @@ class TestDetectBodyKeypoints:
         for call in mock_callback.call_args_list:
             data = call[0][0]
             if data.get("message") == "Detecting pose...":
-                assert 30 <= data["percent"] <= 60
+                assert 45 <= data["percent"] <= 70
 
     @patch("app.services.pose_detection._get_pose_model")
     @patch("app.services.pose_detection.cv2.VideoCapture")
