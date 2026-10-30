@@ -7,6 +7,17 @@ from app.exceptions import ServiceException
 
 class TestGenerateWithZai:
 
+    @patch("app.services.feedback_service.OpenAI", None)
+    def test_raises_service_exception_when_openai_dependency_is_missing(self):
+        with pytest.raises(
+            ServiceException,
+            match="Missing openai package dependency."
+        ):
+            _generate_with_ai(
+                "You are an expert fitness coach.",
+                "glm-4.7-flash"
+            )
+
     @patch("app.services.feedback_service.OpenAI")
     @patch("app.services.feedback_service.os.getenv")
     def test_returns_response_text_when_api_succeeds(

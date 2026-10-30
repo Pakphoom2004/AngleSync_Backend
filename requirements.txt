@@ -14,3 +14,4 @@ ultralytics
 PyJWT
 google-auth
 requests
+openai
